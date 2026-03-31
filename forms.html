@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms - Nairobihigh</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>Nairobi High<span class="highlight">School</span></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="forms.html" class="active">Forms</a></li>
+                    <li><a href="table.html">Table</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2 class="glow-text">Interactive Forms</h2>
+                <p>Experience our advanced form validation and interactive elements</p>
+            </div>
+        </section>
+
+        <section class="forms-section">
+            <div class="container">
+                <div class="form-container">
+                    <h3>User Registration Form</h3>
+                    <form id="registrationForm" action="process_form.php" method="POST" class="styled-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthdate">Date of Birth</label>
+                            <input type="date" id="birthdate" name="birthdate">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Interests</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="ENGLISH">
+                                    <span>ENGLISH</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="MATHEMATICS">
+                                    <span>MATHEMATICS</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="KISWAHILI">
+                                    <span>KISWAHILI</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="BIOLOGY">
+                                    <span>BIOLOGY</span>
+                                </label>
+                                label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="CHEMISTRY">
+                                    <span>CHEMISTRY</span>
+                                </label>
+                                label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="PHYSICS">
+                                    <span>PHYSICS</span>
+                                </label>
+                                label class="checkbox-label">
+                                    <input type="checkbox" name="interests[]" value="BUSINESS STUDIES">
+                                    <span>BUSINESS STUDIES</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Experience Level</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="experience" value="FORM 1">
+                                    <span>FORM 1</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="experience" value="FORM 2">
+                                    <span>FORM 2</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="experience" value="FORM 3">
+                                    <span>FORM 3</span>
+                                </label>
+                                label class="radio-label">
+                                    <input type="radio" name="experience" value="FORM 4">
+                                    <span>FORM 4</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Additional Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us more about yourself..."></textarea>
+                            <div class="char-counter">
+                                <span id="charCount">0</span> / 500 characters
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span>I agree to the <a href="#" class="link">Terms and Conditions</a></span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Form</button>
+                            <button type="reset" class="btn btn-secondary">Reset Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-preview">
+                    <h3>Form Data Preview</h3>
+                    <div id="formPreview" class="preview-content">
+                        <p>Fill out the form to see a preview of your data here...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="moving-text-section">
+            <div class="container">
+                <marquee class="moving-text" behavior="scroll" direction="left">
+                    Achievable      Discipline      Success!
+                </marquee>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nairobihigh. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

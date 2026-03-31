@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables - Nairobi high</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>NAIROBI HIGH<span class="highlight">SCHOOL</span></h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="forms.html">Forms</a></li>
+                    <li><a href="table.html" class="active">Table</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2 class="glow-text">Dynamic Data Tables</h2>
+                <p>Interactive tables with sorting, filtering, and real-time updates</p>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="container">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <input type="text" id="tableSearch" placeholder="Search in table...">
+                        <button class="btn btn-small" onclick="searchTable()">Search</button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="programming">biology</option>
+                            <option value="design">chemistry</option>
+                            <option value="marketing">physics</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="addNewRow()">Add Row</button>
+                        <button class="btn btn-secondary" onclick="exportTable()">Export</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="dataTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">ID <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(1)">Name <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(2)">Email <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(3)">Category <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(4)">Progress <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(5)">Status <span class="sort-arrow">↕</span></th>
+                                <th onclick="sortTable(6)">Date <span class="sort-arrow">↕</span></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr data-category="english" data-status="active">
+                                <td>001</td>
+                                <td>John Smith</td>
+                                <td>john@example.com</td>
+                                <td><span class="category-badge english">english</span></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                        <span class="progress-text">75%</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>2026-01-15</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRow(this)">Edit</button>
+                                    <button class="btn-delete" onclick="deleteRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                            <tr data-category="kiswahili" data-status="completed">
+                                <td>002</td>
+                                <td>Sarah Johnson</td>
+                                <td>sarah@example.com</td>
+                                <td><span class="category-kiswahili">kiswahili</span></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                        <span class="progress-text">100%</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>2024-01-10</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRow(this)">Edit</button>
+                                    <button class="btn-delete" onclick="deleteRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                            <tr data-category="physics" data-status="pending">
+                                <td>003</td>
+                                <td>Mike Wilson</td>
+                                <td>mike@example.com</td>
+                                <td><span class="category-physics">physics</span></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                        <span class="progress-text">30%</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>2024-01-20</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRow(this)">Edit</button>
+                                    <button class="btn-delete" onclick="deleteRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                            <tr data-category="biology" data-status="active">
+                                <td>004</td>
+                                <td>Emily Davis</td>
+                                <td>emily@example.com</td>
+                                <td><span class="category-biology">biology</span></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                        <span class="progress-text">60%</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>2024-01-18</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRow(this)">Edit</button>
+                                    <button class="btn-delete" onclick="deleteRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                            <tr data-category="mathematics" data-status="active">
+                                <td>005</td>
+                                <td>David Brown</td>
+                                <td>david@example.com</td>
+                                <td><span class="category-mathemetics">mathematics</span></td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                        <span class="progress-text">85%</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>2024-01-12</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRow(this)">Edit</button>
+                                    <button class="btn-delete" onclick="deleteRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Rows:</span>
+                        <span id="totalRows" class="stat-value">5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Filtered Rows:</span>
+                        <span id="filteredRows" class="stat-value">5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Projects:</span>
+                        <span id="activeProjects" class="stat-value">3</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="moving-text-section">
+            <div class="container">
+                <marquee class="moving-text" behavior="scroll" direction="left">
+                    Achievable   discipline    Success!
+                </marquee>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nairobihigh. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">📘</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
